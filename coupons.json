@@ -1,0 +1,19 @@
+{
+  "PRN CODEX-PRO-GLORY": {
+    "credits": 500,
+    "created": 1796144319.1404114,
+    "used_by": "__admin__",
+    "used_at": 1796144457.2687006
+  },
+  "PRN CODEX-WELCOME": {
+    "credits": 50,
+    "created": 1796144319.1404417,
+    "used_by": null
+  },
+  "PRN CODEX-CFD37B74": {
+    "credits": 100,
+    "created": 1796144425.587285,
+    "used_by": "__admin__",
+    "used_at": 1796144480.477098
+  }
+}
