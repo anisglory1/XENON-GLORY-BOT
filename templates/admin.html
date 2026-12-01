@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XENON BR RANK GLORY — Admin Panel</title>
+  <style>
+:root {
+  --bg: #070b14;
+  --card: #0e1525;
+  --card-2: #131c31;
+  --border: #1e2d4a;
+  --accent: #10b981;
+  --accent-2: #06b6d4;
+  --gold: #f59e0b;
+  --danger: #ef4444;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+body {
+  background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.12), transparent 40%),
+              radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.12), transparent 40%),
+              var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  padding: 14px 22px; background: rgba(14, 21, 37, 0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.5px; }
+.brand-badge {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #041016; padding: 4px 9px; border-radius: 7px; font-size: 0.75rem; font-weight: 900;
+}
+.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--card-2); color: var(--text); font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; text-decoration: none; transition: 0.15s ease;
+}
+.btn:hover { border-color: var(--accent-2); transform: translateY(-1px); }
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #031318; border: none; font-weight: 700; }
+.btn-gold { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
+.btn-danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+.btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 6px; }
+.container { max-width: 1280px; margin: 0 auto; padding: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+}
+.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
+.card-title { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+.stat-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+.stat-val { font-size: 1.6rem; font-weight: 800; margin-top: 4px; }
+.stat-sub { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+.text-emerald { color: #34d399; }
+.text-cyan { color: #22d3ee; }
+.text-gold { color: #fbbf24; }
+.text-danger { color: #f87171; }
+.input, select, textarea {
+  width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: #080d19; color: var(--text); font-size: 0.88rem; outline: none;
+}
+.input:focus, select:focus, textarea:focus { border-color: var(--accent-2); }
+.form-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.form-group { margin-bottom: 10px; }
+label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid rgba(30, 45, 74, 0.65); }
+th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge {
+  display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+  background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.badge-warn { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
+.badge-err { background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
+.badge-info { background: rgba(6, 182, 212, 0.15); color: #22d3ee; border-color: rgba(6, 182, 212, 0.35); }
+.log-box {
+  background: #050811; border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+  height: 290px; overflow-y: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem;
+}
+.log-line { padding: 3px 0; border-bottom: 1px dashed rgba(30, 45, 74, 0.35); word-break: break-word; }
+.progress-wrap { width: 100%; height: 10px; background: #060a13; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: 8px 0; }
+.progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.3s ease; }
+.toast {
+  position: fixed; bottom: 18px; right: 18px; background: var(--card-2); border: 1px solid var(--accent-2);
+  color: var(--text); padding: 11px 16px; border-radius: 10px; font-size: 0.85rem; z-index: 100;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.45); display: none;
+}
+.notice-banner {
+  background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fde68a; padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.85rem;
+}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="brand-badge">ADMIN</span>XENON ADMIN PANEL</div>
+    <div class="nav-links">
+      <a class="btn btn-sm" href="/dashboard">Dashboard</a>
+      <a class="btn btn-sm" href="/index">Control Center</a>
+      <button class="btn btn-sm btn-danger" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card" id="adminLoginCard" style="max-width:420px; margin:30px auto;">
+      <div class="card-header"><div class="card-title">Admin Authentication</div></div>
+      <form onsubmit="adminLogin(event)">
+        <div class="form-group">
+          <label>Admin Password</label>
+          <input class="input" type="password" id="adminPass" required placeholder="Enter admin password" />
+        </div>
+        <button class="btn btn-gold" style="width:100%" type="submit">Unlock Admin Panel</button>
+      </form>
+    </div>
+
+    <div id="adminPanelBody" style="display:none;">
+      <div class="grid-4">
+        <div class="card"><div class="stat-label">Total Users</div><div class="stat-val text-cyan" id="adUsers">0</div></div>
+        <div class="card"><div class="stat-label">User Credits</div><div class="stat-val text-emerald" id="adCredits">0</div></div>
+        <div class="card"><div class="stat-label">Coupons</div><div class="stat-val text-gold" id="adCoupons">0</div></div>
+        <div class="card"><div class="stat-label">Global Glory</div><div class="stat-val" id="adGlory">0</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Generate Coupon Code</div></div>
+          <form onsubmit="createCoupon(event)" class="form-row">
+            <input class="input" type="number" id="couponCredits" min="1" value="100" required style="flex:1" />
+            <button class="btn btn-primary" type="submit">Create Coupon</button>
+          </form>
+          <div style="max-height:200px; overflow-y:auto; margin-top:10px;">
+            <table>
+              <thead><tr><th>Code</th><th>Credits</th><th>Used By</th></tr></thead>
+              <tbody id="couponsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">Add Credits to User</div></div>
+          <form onsubmit="addUserCredits(event)" class="form-row">
+            <input class="input" type="text" id="credUser" placeholder="Username" required style="flex:1" />
+            <input class="input" type="number" id="credAmount" value="50" required style="flex:1" />
+            <button class="btn btn-gold" type="submit">Add Credits</button>
+          </form>
+          <div style="max-height:200px; overflow-y:auto; margin-top:10px;">
+            <table>
+              <thead><tr><th>Username</th><th>Credits</th><th>Guilds</th></tr></thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Broadcast Notice</div></div>
+          <form onsubmit="createNotice(event)">
+            <div class="form-group"><input class="input" type="text" id="ntTitle" placeholder="Notice Title" required /></div>
+            <div class="form-group"><input class="input" type="text" id="ntMsg" placeholder="Notice Message" required /></div>
+            <button class="btn btn-primary" type="submit">Publish Notice</button>
+          </form>
+          <div id="noticesAdminList" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">Global Deployment History</div></div>
+          <div style="max-height:230px; overflow-y:auto;">
+            <table>
+              <thead><tr><th>User</th><th>Guild</th><th>Bots</th><th>Region</th></tr></thead>
+              <tbody id="adHistBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script>
+    function showToast(msg, isErr=false) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.borderColor = isErr ? '#ef4444' : '#06b6d4';
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 3000);
+    }
+    async function logout() {
+      await fetch('/api/auth/logout', {method: 'POST'});
+      window.location.href = '/login';
+    }
+    async function adminLogin(e) {
+      e.preventDefault();
+      const password = document.getElementById('adminPass').value;
+      const d = await (await fetch('/api/admin/login', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({password})
+      })).json();
+      if (d.ok) {
+        showToast('Admin unlocked!');
+        loadAdminAll();
+      } else {
+        showToast(d.error || 'Invalid password', true);
+      }
+    }
+    async function createCoupon(e) {
+      e.preventDefault();
+      const credits = parseInt(document.getElementById('couponCredits').value || '1', 10);
+      const d = await (await fetch('/api/admin/coupon/create', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({credits})
+      })).json();
+      if (d.ok) { showToast('Created code: ' + d.code); loadAdminAll(); }
+    }
+    async function addUserCredits(e) {
+      e.preventDefault();
+      const username = document.getElementById('credUser').value.trim();
+      const amount = parseInt(document.getElementById('credAmount').value || '0', 10);
+      const d = await (await fetch('/api/admin/credits/add', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({username, amount})
+      })).json();
+      if (d.ok) { showToast('Updated balance: ' + d.new_balance); loadAdminAll(); }
+      else { showToast(d.error || 'Failed', true); }
+    }
+    async function createNotice(e) {
+      e.preventDefault();
+      const title = document.getElementById('ntTitle').value.trim();
+      const message = document.getElementById('ntMsg').value.trim();
+      const d = await (await fetch('/api/admin/notice/create', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({title, message})
+      })).json();
+      if (d.ok) {
+        document.getElementById('ntTitle').value = '';
+        document.getElementById('ntMsg').value = '';
+        showToast('Notice published');
+        loadAdminAll();
+      }
+    }
+    async function dismissNotice(id) {
+      await fetch('/api/admin/notice/dismiss', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({id})
+      });
+      loadAdminAll();
+    }
+    async function loadAdminAll() {
+      const st = await (await fetch('/api/admin/stats')).json();
+      if (!st.ok) {
+        document.getElementById('adminLoginCard').style.display = 'block';
+        document.getElementById('adminPanelBody').style.display = 'none';
+        return;
+      }
+      document.getElementById('adminLoginCard').style.display = 'none';
+      document.getElementById('adminPanelBody').style.display = 'block';
+      document.getElementById('adUsers').textContent = st.total_users ?? 0;
+      document.getElementById('adCredits').textContent = st.total_credits ?? 0;
+      document.getElementById('adCoupons').textContent = st.total_coupons ?? 0;
+      document.getElementById('adGlory').textContent = st.total_glory ?? 0;
+
+      const cp = await (await fetch('/api/admin/coupons')).json();
+      document.getElementById('couponsBody').innerHTML = (cp.coupons || []).map(c =>
+        `<tr><td><code>${c.code}</code></td><td>${c.credits}</td><td>${c.used_by || '<span class="badge">Available</span>'}</td></tr>`
+      ).join('');
+
+      const us = await (await fetch('/api/admin/users')).json();
+      document.getElementById('usersBody').innerHTML = (us.users || []).map(u =>
+        `<tr><td>${u.username}</td><td>${u.credits}</td><td>${(u.guilds || []).length}</td></tr>`
+      ).join('');
+
+      const nt = await (await fetch('/api/admin/notices')).json();
+      document.getElementById('noticesAdminList').innerHTML = (nt.notices || []).map(n =>
+        `<div class="notice-banner" style="display:flex; justify-content:space-between; align-items:center;">
+          <span><strong>${n.title}:</strong> ${n.message}</span>
+          <button class="btn btn-sm btn-danger" onclick="dismissNotice('${n.id}')">Remove</button>
+        </div>`
+      ).join('');
+
+      const hs = await (await fetch('/api/admin/history')).json();
+      document.getElementById('adHistBody').innerHTML = (hs.history || []).map(h =>
+        `<tr><td>${h.username}</td><td>${h.guild_id}</td><td>${h.count}</td><td>${h.region}</td></tr>`
+      ).join('');
+    }
+    loadAdminAll();
+  </script>
+</body>
+</html>
